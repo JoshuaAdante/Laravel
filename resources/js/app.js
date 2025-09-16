@@ -12,4 +12,20 @@ require('./bootstrap');
  * or customize the JavaScript scaffolding to fit your unique needs.
  */
 
-require('./components/Routers');
+// Import React and ReactDOM
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+// Import the SubmitForm component for profiles
+import SubmitForm from './components/submitform';
+
+// Mount the component if we're on the submit form page
+if (document.getElementById('app')) {
+    const element = document.getElementById('app');
+    ReactDOM.render(
+        <React.StrictMode>
+            <SubmitForm />
+        </React.StrictMode>,
+        element
+    );
+}

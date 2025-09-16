@@ -11,6 +11,12 @@ const mix = require('laravel-mix');
  |
  */
 
+// Compile main app.js
 mix.js('resources/js/app.js', 'public/js')
-    .react()
-    .sass('resources/sass/app.scss', 'public/css');
+   .react()
+   .sass('resources/sass/app.scss', 'public/css')
+   .options({
+       processCssUrls: false
+   })
+   .sourceMaps()
+   .version();

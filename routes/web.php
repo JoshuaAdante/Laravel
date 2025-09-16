@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,10 +14,20 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/{any?}', function () {
-    return view('welcome');
-})->where('any', '^(?!api).*$');
-
+// Home route
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Profile routes
+Route::get('/profiles', [ProfileController::class, 'index'])->name('profiles.index');
+
+// Route for the profile submission form
+Route::get('/submit-form', function () {
+    return view('submitform');
+})->name('submit.form');
+
+// Catch-all route for SPA (keep this at the bottom)
+Route::get('/{any?}', function () {
+    return view('welcome');
+})->where('any', '^(?!api).*$');
